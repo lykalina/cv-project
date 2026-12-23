@@ -1,0 +1,34 @@
+"use client";
+
+import { useEffect } from "react";
+import { useMutation } from "@apollo/client/react";
+import { useRouter } from "next/navigation";
+import { LoginDocument } from "@/src/__generated__/graphql";
+
+export function useLogin() {
+    const router = useRouter();
+
+    const [execute, { loading, error, data }] = useMutation(LoginDocument, {
+        fetchPolicy: "network-only",
+    });
+
+    useEffect(() => {
+        if (!data) return;
+        const { access_token, refresh_token } = data.login;
+        document.cookie = `access-token=${access_token}; path=/; max-age=86400; SameSite=Lax`;
+        document.cookie = `refresh-token=${refresh_token}; path=/; max-age=604800; SameSite=Lax`;
+        router.push("/users");
+    }, [data, router]);
+
+    async function login({
+                             email,
+                             password_hash,
+                         }: {
+        email: string;
+        password_hash: string;
+    }) {
+        await execute({ variables: { email, password_hash } });
+    }
+
+    return { login, loading, error: error?.message ?? null };
+}

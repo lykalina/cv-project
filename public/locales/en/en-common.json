@@ -1,0 +1,19 @@
+{
+  "auth": {
+    "login": "Log in",
+    "register": "Sign up",
+    "title-login": "Welcome back",
+    "subtitle-login": "We're glad to see you! Sign in to continue",
+    "email": "Email",
+    "password": "Password",
+    "button-login": "Sign in",
+    "forget-login": "Forgot password"
+  },
+  "theme": {
+    "toggle": "Toggle theme"
+  },
+  "language": {
+    "ru": "RU",
+    "en": "EN"
+  }
+}

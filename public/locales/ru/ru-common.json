@@ -1,0 +1,19 @@
+{
+  "auth": {
+    "login": "Войти",
+    "register": "Создать",
+    "title-login": "С возвращением",
+    "subtitle-login": "Рады вас видеть! Войдите, чтобы продолжить",
+    "email": "Почта",
+    "password": "Пароль",
+    "button-login": "Войти",
+    "forget-login": "Забыли пароль"
+  },
+  "theme": {
+    "toggle": "Переключить тему"
+  },
+  "language": {
+    "ru": "RU",
+    "en": "EN"
+  }
+}
