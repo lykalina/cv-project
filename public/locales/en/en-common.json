@@ -4,10 +4,18 @@
     "register": "Sign up",
     "title-login": "Welcome back",
     "subtitle-login": "We're glad to see you! Sign in to continue",
+    "title-register": "Register now",
+    "subtitle-register": "Welcome! Sign up to continue",
+    "title-forgot": "Forgot password",
+    "subtitle-forgot": "We will send you an email with further instructions",
     "email": "Email",
     "password": "Password",
     "button-login": "Sign in",
-    "forget-login": "Forgot password"
+    "button-register": "Create account",
+    "button-reset": "Reset password",
+    "forget-login": "Forgot password",
+    "have-account": "I have an account",
+    "cancel": "Cancel"
   },
   "theme": {
     "toggle": "Toggle theme"
@@ -15,5 +23,9 @@
   "language": {
     "ru": "RU",
     "en": "EN"
+  },
+  "errors": {
+    "required": "Required field",
+    "email": "Invalid email"
   }
 }

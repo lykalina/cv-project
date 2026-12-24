@@ -2,11 +2,12 @@
 
 import { useEffect } from "react";
 import { useMutation } from "@apollo/client/react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { LoginDocument } from "@/src/__generated__/graphql";
 
-export function useLogin() {
+export function useAuth() {
     const router = useRouter();
+    const searchParams = useSearchParams();
 
     const [execute, { loading, error, data }] = useMutation(LoginDocument, {
         fetchPolicy: "network-only",

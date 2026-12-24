@@ -5,10 +5,14 @@ import {useAuthTabs} from "@/components/auth-tabs/use-auth-tabs";
 import {ThemeSwitch} from "@/components/theme-switch/theme-switch";
 import {LanguageSwitch} from "@/components/lang-switch/language-switch";
 import {useTranslation} from "react-i18next";
+import {usePathname} from "next/navigation";
 
 export function AuthTabs() {
     const { activeTab, onValueChange } = useAuthTabs();
     const { t } = useTranslation();
+
+    const pathname = usePathname();
+    if (pathname === "/forgot-password") return null;
 
     return (
         <header className="mt-[6px] text-sm flex justify-between items-center px-[6px]">

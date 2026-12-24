@@ -4,10 +4,18 @@
     "register": "Создать",
     "title-login": "С возвращением",
     "subtitle-login": "Рады вас видеть! Войдите, чтобы продолжить",
+    "title-register": "Регистрация",
+    "subtitle-register": "Добро пожаловать! Зарегистрируйтесь, чтобы продолжить",
+    "title-forgot": "Забыли пароль",
+    "subtitle-forgot": "Мы отправим вам письмо с дальнейшими инструкциями",
     "email": "Почта",
     "password": "Пароль",
     "button-login": "Войти",
-    "forget-login": "Забыли пароль"
+    "button-register": "Создать аккаунт",
+    "button-reset": "Сбросить пароль",
+    "forget-login": "Забыли пароль",
+    "have-account": "У меня есть аккаунт",
+    "cancel": "Отмена"
   },
   "theme": {
     "toggle": "Переключить тему"
@@ -15,5 +23,9 @@
   "language": {
     "ru": "RU",
     "en": "EN"
+  },
+  "errors": {
+    "required": "Обязательное поле",
+    "email": "Некорректный email"
   }
 }

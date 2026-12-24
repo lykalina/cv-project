@@ -1,12 +1,13 @@
 "use client";
 
 import { useMemo } from "react";
-import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
+import { ApolloClient, HttpLink, InMemoryCache, from } from "@apollo/client";
 import { ApolloProvider } from "@apollo/client/react";
 import { setContext } from "@apollo/client/link/context";
 import { ThemeProvider } from "next-themes";
 import { I18nextProvider } from "react-i18next";
 import { createI18n, type Language } from "@/lib/i18n";
+import { errorLink } from "@/lib/apollo-error-link";
 
 function getCookie(name: string): string | undefined {
     if (typeof document === "undefined") return undefined;
@@ -42,7 +43,7 @@ export function Providers({
 
         return new ApolloClient({
             cache: new InMemoryCache(),
-            link: authLink.concat(httpLink),
+            link: from([errorLink, authLink, httpLink]),
         });
     }, []);
 

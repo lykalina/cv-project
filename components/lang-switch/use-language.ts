@@ -16,5 +16,13 @@ export function useLanguage() {
         router.refresh();
     }
 
-    return { currentLanguage, changeLanguage };
+    function changeToRu() {
+        changeLanguage("ru");
+    }
+
+    function changeToEn() {
+        changeLanguage("en");
+    }
+
+    return { currentLanguage, changeToRu, changeToEn };
 }
