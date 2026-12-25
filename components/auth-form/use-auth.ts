@@ -15,9 +15,13 @@ export function useAuth() {
 
     useEffect(() => {
         if (!data) return;
-        const { access_token, refresh_token } = data.login;
+        const { access_token, refresh_token, user } = data.login;
+
         document.cookie = `access-token=${access_token}; path=/; max-age=86400; SameSite=Lax`;
         document.cookie = `refresh-token=${refresh_token}; path=/; max-age=604800; SameSite=Lax`;
+        document.cookie = `user-role=${user.role}; path=/; max-age=86400; SameSite=Lax`;
+        document.cookie = `user-id=${user.id}; path=/; max-age=86400; SameSite=Lax`;
+
         router.push("/users");
     }, [data, router]);
 

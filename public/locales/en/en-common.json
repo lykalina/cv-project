@@ -27,5 +27,15 @@
   "errors": {
     "required": "Required field",
     "email": "Invalid email"
+  },
+  "nav": {
+    "employees": "Employees",
+    "projects": "Projects",
+    "cvs": "CVs",
+    "departments": "Departments",
+    "positions": "Positions",
+    "skills": "Skills",
+    "languages": "Languages",
+    "exit": "Exit"
   }
 }

@@ -27,5 +27,15 @@
   "errors": {
     "required": "Обязательное поле",
     "email": "Некорректный email"
+  },
+  "nav": {
+    "employees": "Сотрудники",
+    "projects": "Проекты",
+    "cvs": "Резюме",
+    "departments": "Отделы",
+    "positions": "Должности",
+    "skills": "Навыки",
+    "languages": "Языки",
+    "exit": "Выход"
   }
 }
