@@ -36,6 +36,16 @@
     "positions": "Должности",
     "skills": "Навыки",
     "languages": "Языки",
-    "exit": "Выход"
+    "exit": "Выход",
+    "settings": "Настройки"
+  },
+  "settings": {
+    "language": "Язык",
+    "theme": "Тема",
+    "language-ru": "Русский",
+    "language-en": "Английский",
+    "theme-light": "Светлая",
+    "theme-dark": "Темная",
+    "theme-system": "Системная"
   }
 }

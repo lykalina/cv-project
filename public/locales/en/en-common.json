@@ -36,6 +36,16 @@
     "positions": "Positions",
     "skills": "Skills",
     "languages": "Languages",
-    "exit": "Exit"
+    "exit": "Exit",
+    "settings": "Settings"
+  },
+  "settings": {
+    "language": "Language",
+    "theme": "Appearance",
+    "language-ru": "Russian",
+    "language-en": "English",
+    "theme-light": "Light",
+    "theme-dark": "Dark",
+    "theme-system": "System"
   }
 }
