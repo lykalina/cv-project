@@ -47,5 +47,26 @@
     "theme-light": "Light",
     "theme-dark": "Dark",
     "theme-system": "System"
+  },
+  "not-found": {
+    "message": "Page not found",
+    "go-home": "Go to home"
+  },
+  "user": {
+    "tabs": {
+      "profile": "Profile",
+      "skills": "Skills",
+      "languages": "Languages"
+    }
+  },
+  "profile": {
+    "upload-avatar": "Upload avatar image",
+    "upload-avatar-hint": "png, jpg or gif no more than 0.5MB",
+    "member-since": "A member since {{date}}",
+    "first-name": "First Name",
+    "last-name": "Last Name",
+    "department": "Department",
+    "position": "Position",
+    "update": "Update"
   }
 }

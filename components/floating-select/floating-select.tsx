@@ -24,6 +24,7 @@ export interface FloatingSelectProps {
     id?: string;
     className?: string;
     placeholder?: string;
+    disabled?: boolean;
 }
 
 export function FloatingSelect({
@@ -34,9 +35,9 @@ export function FloatingSelect({
                                    id,
                                    className,
                                    placeholder = " ",
+                                   disabled,
                                }: FloatingSelectProps) {
     const selectId = id ?? React.useId();
-    const hasValue = value !== undefined && value !== "";
     const selectedOption = options.find((o) => o.value === value);
 
     function handleValueChange(nextValue: string | null) {
@@ -47,25 +48,24 @@ export function FloatingSelect({
 
     return (
         <div className="relative">
-            <Select value={value} onValueChange={handleValueChange}>
+            <Select value={value} onValueChange={handleValueChange} disabled={disabled}>
                 <SelectTrigger
                     id={selectId}
                     className={cn(
-                        "peer h-[48px] w-full px-3 pb-1 cursor-pointer",
+                        "peer h-[48px] w-full px-3 pb-1",
                         "border-input focus-visible:border-(--input-focus)",
                         "focus-visible:ring-0 focus-visible:outline-none",
+                        "focus:bg-transparent data-[state=open]:bg-transparent hover:bg-transparent",
                         "rounded-none",
                         className
                     )}
                 >
-                    <SelectValue placeholder={placeholder}>
-                        {selectedOption?.label}
-                    </SelectValue>
+                    <SelectValue placeholder={placeholder}>{selectedOption?.label}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                     <SelectGroup>
                         {options.map((option) => (
-                            <SelectItem key={option.value} value={option.value} className="cursor-pointer">
+                            <SelectItem key={option.value} value={option.value}>
                                 {option.label}
                             </SelectItem>
                         ))}
@@ -77,11 +77,9 @@ export function FloatingSelect({
                 htmlFor={selectId}
                 className={cn(
                     "pointer-events-none absolute left-2.5 z-10",
-                    "text-base text-muted-foreground transition-all duration-150",
-                    "top-1/2 -translate-y-1/2",
-                    hasValue && "-top-2 translate-y-0 text-xs bg-background px-1",
-                    "peer-focus:-top-2 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:bg-background peer-focus:px-1",
-                    "peer-data-[state=open]:-top-2 peer-data-[state=open]:translate-y-0 peer-data-[state=open]:text-xs peer-data-[state=open]:bg-background peer-data-[state=open]:px-1",
+                    "text-xs bg-background px-1",
+                    "-top-2 translate-y-0",
+                    "text-muted-foreground transition-colors",
                     "peer-focus:text-(--input-focus)"
                 )}
             >

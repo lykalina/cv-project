@@ -25,8 +25,11 @@ export function useCurrentUser() {
         fetchPolicy: "cache-first",
     });
 
+    const user = data?.user ?? null;
+
     return {
-        user: data?.user ?? null,
+        user,
+        userId: user?.id ?? userId ?? null,
         loading,
         error,
     };

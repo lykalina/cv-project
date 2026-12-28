@@ -47,5 +47,26 @@
     "theme-light": "Светлая",
     "theme-dark": "Темная",
     "theme-system": "Системная"
+  },
+  "not-found": {
+    "message": "Страница не найдена",
+    "go-home": "На главную"
+  },
+  "user": {
+    "tabs": {
+      "profile": "Профиль",
+      "skills": "Навыки",
+      "languages": "Языки"
+    }
+  },
+  "profile": {
+    "upload-avatar": "Загрузить фото",
+    "upload-avatar-hint": "png, jpg или gif, не более 0.5МБ",
+    "member-since": "Участник с {{date}}",
+    "first-name": "Имя",
+    "last-name": "Фамилия",
+    "department": "Отдел",
+    "position": "Должность",
+    "update": "Обновить"
   }
 }

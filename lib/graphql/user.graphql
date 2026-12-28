@@ -3,6 +3,9 @@ query User($userId: ID!) {
     id
     email
     role
+    department_name
+    position_name
+    created_at
     profile {
       id
       first_name
@@ -10,5 +13,51 @@ query User($userId: ID!) {
       full_name
       avatar
     }
+    department {
+      id
+      name
+    }
+    position {
+      id
+      name
+    }
   }
+}
+
+query Departments {
+  departments {
+    id
+    name
+  }
+}
+
+query Positions {
+  positions {
+    id
+    name
+  }
+}
+
+mutation UpdateProfile($userId: ID!, $first_name: String, $last_name: String) {
+  updateProfile(profile: { userId: $userId, first_name: $first_name, last_name: $last_name }) {
+    id
+    first_name
+    last_name
+    full_name
+    avatar
+  }
+}
+
+mutation UpdateUser($userId: ID!, $department_id: ID, $position_id: ID) {
+  updateUser(user: { userId: $userId, department_id: $department_id, position_id: $position_id }) {
+    id
+    department_name
+    position_name
+    department { id name }
+    position { id name }
+  }
+}
+
+mutation UploadAvatar($userId: ID!, $base64: String!) {
+  uploadAvatar(avatar: { userId: $userId, base64: $base64 })
 }

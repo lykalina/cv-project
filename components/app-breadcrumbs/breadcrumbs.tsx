@@ -1,16 +1,17 @@
 "use client";
 
+import { Fragment } from "react";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import {
     Breadcrumb,
     BreadcrumbItem,
-    BreadcrumbLink,
     BreadcrumbList,
     BreadcrumbPage,
     BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { useBreadcrumbs } from "./use-breadcrumbs";
+import { UserBreadcrumb } from "./user-breadcrumb";
 
 export function Breadcrumbs() {
     const { t } = useTranslation();
@@ -19,22 +20,36 @@ export function Breadcrumbs() {
     if (items.length === 0) return null;
 
     return (
-        <Breadcrumb className="pr-6 pl-[46px] py-4">
+        <Breadcrumb className="px-6 py-4">
             <BreadcrumbList>
                 {items.map((item, index) => {
                     const isLast = index === items.length - 1;
 
+                    if (item.type === "user") {
+                        return (
+                            <Fragment key={`user-${item.userId}`}>
+                                <UserBreadcrumb userId={item.userId} isLast={isLast} />
+                                {!isLast && <BreadcrumbSeparator />}
+                            </Fragment>
+                        );
+                    }
+
                     return (
-                        <div key={item.href} className="flex items-center gap-1.5 text-base">
+                        <Fragment key={item.href}>
                             <BreadcrumbItem>
                                 {isLast ? (
                                     <BreadcrumbPage>{t(item.labelKey)}</BreadcrumbPage>
                                 ) : (
-                                    <BreadcrumbLink href={item.href}>{t(item.labelKey)}</BreadcrumbLink>
+                                    <Link
+                                        href={item.href}
+                                        className="transition-colors hover:text-foreground"
+                                    >
+                                        {t(item.labelKey)}
+                                    </Link>
                                 )}
                             </BreadcrumbItem>
                             {!isLast && <BreadcrumbSeparator />}
-                        </div>
+                        </Fragment>
                     );
                 })}
             </BreadcrumbList>
