@@ -7,6 +7,7 @@ import { useMutation } from "@apollo/client/react";
 import {
     UpdateProfileDocument,
     UpdateUserDocument,
+    UploadAvatarDocument,
 } from "@/src/__generated__/graphql";
 
 const schema = z.object({
@@ -25,12 +26,20 @@ export interface UpdateProfileDefaults {
     position_id: string;
 }
 
-export function useUpdateProfile(userId: string, defaults: UpdateProfileDefaults) {
+export function useUpdateProfile(
+    userId: string,
+    defaults: UpdateProfileDefaults,
+    pendingAvatar: string | null,
+    onAvatarUploaded: () => void
+) {
     const [updateProfile, { loading: profileLoading, error: profileError }] =
         useMutation(UpdateProfileDocument);
 
     const [updateUser, { loading: userLoading, error: userError }] =
         useMutation(UpdateUserDocument);
+
+    const [uploadAvatar, { loading: avatarLoading, error: avatarError }] =
+        useMutation(UploadAvatarDocument);
 
     const form = useForm<ProfileFormValues>({
         resolver: zodResolver(schema),
@@ -54,15 +63,28 @@ export function useUpdateProfile(userId: string, defaults: UpdateProfileDefaults
                 position_id: values.position_id || null,
             },
         });
+
+        if (pendingAvatar) {
+            await uploadAvatar({
+                variables: { userId, base64: pendingAvatar },
+            });
+            onAvatarUploaded();
+        }
     }
 
     const handleSubmit = form.handleSubmit(submit);
 
+    const loading = profileLoading || userLoading || avatarLoading;
+    const error =
+        profileError?.message ?? userError?.message ?? avatarError?.message ?? null;
+
+    const isDirty = form.formState.isDirty || !!pendingAvatar;
+
     return {
         form,
         handleSubmit,
-        loading: profileLoading || userLoading,
-        error: profileError?.message ?? userError?.message ?? null,
-        isDirty: form.formState.isDirty,
+        loading,
+        error,
+        isDirty,
     };
 }

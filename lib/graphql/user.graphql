@@ -12,6 +12,17 @@ query User($userId: ID!) {
       last_name
       full_name
       avatar
+      skills {
+        id
+        name
+        categoryId
+        mastery
+      }
+      languages {
+        id
+        name
+        proficiency
+      }
     }
     department {
       id
@@ -53,8 +64,14 @@ mutation UpdateUser($userId: ID!, $department_id: ID, $position_id: ID) {
     id
     department_name
     position_name
-    department { id name }
-    position { id name }
+    department {
+      id
+      name
+    }
+    position {
+      id
+      name
+    }
   }
 }
 

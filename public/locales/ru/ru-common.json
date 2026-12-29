@@ -57,7 +57,8 @@
       "profile": "Профиль",
       "skills": "Навыки",
       "languages": "Языки"
-    }
+    },
+    "loading": "Загрузка"
   },
   "profile": {
     "upload-avatar": "Загрузить фото",
@@ -68,5 +69,29 @@
     "department": "Отдел",
     "position": "Должность",
     "update": "Обновить"
+  },
+  "skills": {
+    "add-title": "Добавить навык",
+    "update-title": "Обновить навык",
+    "skill": "Навык",
+    "mastery": "Уровень",
+    "add-skill": "Добавить навык",
+    "remove-skills": "Удалить навыки",
+    "cancel": "Отмена",
+    "confirm": "Подтвердить",
+    "delete": "Удалить",
+    "empty": "Навыки не добавлены"
+  },
+  "languages": {
+    "add-title": "Добавить язык",
+    "update-title": "Обновить язык",
+    "language": "Язык",
+    "proficiency": "Уровень владения",
+    "add-language": "Добавить язык",
+    "remove-languages": "Удалить языки",
+    "cancel": "Отмена",
+    "confirm": "Подтвердить",
+    "delete": "Удалить",
+    "empty": "Языки не добавлены"
   }
 }

@@ -13,12 +13,13 @@ export interface SidebarNavItem {
     href: string;
     labelKey: string;
     icon: LucideIcon;
+    requiresUserId?: boolean;
 }
 
 export const userMainNavItems: SidebarNavItem[] = [
     { href: "/users", labelKey: "nav.employees", icon: Users },
-    { href: "/skills", labelKey: "nav.skills", icon: TrendingUp },
-    { href: "/languages", labelKey: "nav.languages", icon: Languages },
+    { href: "/skills", labelKey: "nav.skills", icon: TrendingUp, requiresUserId: true },
+    { href: "/languages", labelKey: "nav.languages", icon: Languages, requiresUserId: true },
     { href: "/cvs", labelKey: "nav.cvs", icon: FileText },
 ];
 

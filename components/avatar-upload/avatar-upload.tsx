@@ -4,37 +4,41 @@ import { useRef } from "react";
 import { Upload } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useTranslation } from "react-i18next";
-import { useAvatarUpload } from "./use-avatar-upload";
 
 export interface AvatarUploadProps {
-    userId: string;
     avatar: string | null;
+    pendingAvatar: string | null;
     initials: string;
     editable: boolean;
-    onUploaded: () => void;
+    onFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 export function AvatarUpload({
-                                 userId,
                                  avatar,
+                                 pendingAvatar,
                                  initials,
                                  editable,
-                                 onUploaded,
+                                 onFileChange,
                              }: AvatarUploadProps) {
     const { t } = useTranslation();
     const inputRef = useRef<HTMLInputElement>(null);
-    const { handleFileChange } = useAvatarUpload(userId, onUploaded);
 
     function openFileDialog() {
         inputRef.current?.click();
     }
 
+    const displayAvatar = pendingAvatar ?? avatar;
+
     return (
         <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-8">
             <Avatar className="size-[120px]">
-                {avatar ? (
+                {displayAvatar ? (
                     <AvatarImage
-                        src={avatar.startsWith("data:") ? avatar : `data:image/png;base64,${avatar}`}
+                        src={
+                            displayAvatar.startsWith("data:")
+                                ? displayAvatar
+                                : `data:image/png;base64,${displayAvatar}`
+                        }
                         alt={initials}
                     />
                 ) : null}
@@ -62,7 +66,7 @@ export function AvatarUpload({
                         type="file"
                         accept="image/png,image/jpeg,image/gif"
                         className="hidden"
-                        onChange={handleFileChange}
+                        onChange={onFileChange}
                     />
                 </div>
             )}

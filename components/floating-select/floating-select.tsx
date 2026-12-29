@@ -80,7 +80,7 @@ export function FloatingSelect({
                     "text-xs bg-background px-1",
                     "-top-2 translate-y-0",
                     "text-muted-foreground transition-colors",
-                    "peer-focus:text-(--input-focus)"
+                    "peer-focus:text-(--input-focus) bg-transparent"
                 )}
             >
                 {label}

@@ -47,6 +47,7 @@ export function SidebarUser() {
                 <IconTextButton
                     onClick={logout}
                     icon={<ChevronLeft className="size-4" />}
+                    className="rounded-full py-1.5 hover:bg-muted"
                 >
                     {t("nav.exit")}
                 </IconTextButton>

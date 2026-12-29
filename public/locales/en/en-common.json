@@ -57,7 +57,8 @@
       "profile": "Profile",
       "skills": "Skills",
       "languages": "Languages"
-    }
+    },
+    "loading": "Loading"
   },
   "profile": {
     "upload-avatar": "Upload avatar image",
@@ -68,5 +69,29 @@
     "department": "Department",
     "position": "Position",
     "update": "Update"
+  },
+  "skills": {
+    "add-title": "Add skill",
+    "update-title": "Update skill",
+    "skill": "Skill",
+    "mastery": "Skill mastery",
+    "add-skill": "Add skill",
+    "remove-skills": "Remove skills",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "empty": "No skills added"
+  },
+  "languages": {
+    "add-title": "Add language",
+    "update-title": "Update language",
+    "language": "Language",
+    "proficiency": "Proficiency",
+    "add-language": "Add language",
+    "remove-languages": "Remove languages",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "empty": "No languages added"
   }
 }

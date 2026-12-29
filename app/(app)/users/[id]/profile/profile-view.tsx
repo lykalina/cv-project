@@ -10,6 +10,8 @@ import { AvatarUpload } from "@/components/avatar-upload/avatar-upload";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useUserProfilePage } from "./use-user-profile-page";
 import { useUpdateProfile } from "./use-update-profile";
+import { useAvatarUpload } from "@/components/avatar-upload/use-avatar-upload";
+import { useCanEdit } from "@/lib/hooks/use-can-edit";
 
 export function ProfileView({ userId }: { userId: string }) {
     const { t } = useTranslation();
@@ -33,13 +35,27 @@ export function ProfileView({ userId }: { userId: string }) {
         memberSince,
     } = useUserProfilePage(userId);
 
+    const { canEdit } = useCanEdit(isOwn);
+
+    const { pendingAvatar, handleFileChange, resetPendingAvatar } = useAvatarUpload();
+
+    function handleAvatarUploaded() {
+        resetPendingAvatar();
+        refetch();
+    }
+
     const { form, handleSubmit, loading: updateLoading, error: updateError, isDirty } =
-        useUpdateProfile(userId, {
-            first_name: firstName,
-            last_name: lastName,
-            department_id: departmentId,
-            position_id: positionId,
-        });
+        useUpdateProfile(
+            userId,
+            {
+                first_name: firstName,
+                last_name: lastName,
+                department_id: departmentId,
+                position_id: positionId,
+            },
+            pendingAvatar,
+            handleAvatarUploaded
+        );
 
     const {
         register,
@@ -73,13 +89,13 @@ export function ProfileView({ userId }: { userId: string }) {
     const positionOptions = positions.map((p) => ({ value: p.id, label: p.name }));
 
     return (
-        <div className="mx-auto flex w-full max-w-[820px] flex-col items-center gap-8 pb-10">
+        <div className="mx-auto flex w-full max-w-[820px] flex-col items-center gap-8 px-6 pb-10">
             <AvatarUpload
-                userId={userId}
                 avatar={avatar}
+                pendingAvatar={pendingAvatar}
                 initials={initials}
-                editable={isOwn}
-                onUploaded={refetch}
+                editable={canEdit}
+                onFileChange={handleFileChange}
             />
 
             <div className="text-center">
@@ -105,8 +121,8 @@ export function ProfileView({ userId }: { userId: string }) {
                             <FloatingInput
                                 id="profile-first-name"
                                 label={t("profile.first-name")}
-                                disabled={!isOwn}
-                                readOnly={!isOwn}
+                                disabled={!canEdit}
+                                readOnly={!canEdit}
                                 aria-invalid={!!errors.first_name}
                                 {...register("first_name")}
                             />
@@ -119,8 +135,8 @@ export function ProfileView({ userId }: { userId: string }) {
                             <FloatingInput
                                 id="profile-last-name"
                                 label={t("profile.last-name")}
-                                disabled={!isOwn}
-                                readOnly={!isOwn}
+                                disabled={!canEdit}
+                                readOnly={!canEdit}
                                 aria-invalid={!!errors.last_name}
                                 {...register("last_name")}
                             />
@@ -136,7 +152,7 @@ export function ProfileView({ userId }: { userId: string }) {
                                 options={departmentOptions}
                                 value={watch("department_id")}
                                 onValueChange={changeDepartment}
-                                disabled={!isOwn}
+                                disabled={!canEdit}
                             />
                         </Field>
 
@@ -147,11 +163,11 @@ export function ProfileView({ userId }: { userId: string }) {
                                 options={positionOptions}
                                 value={watch("position_id")}
                                 onValueChange={changePosition}
-                                disabled={!isOwn}
+                                disabled={!canEdit}
                             />
                         </Field>
 
-                        {isOwn && (
+                        {canEdit && (
                             <div className="flex w-full md:col-start-2 md:justify-end">
                                 <ActionButton
                                     type="submit"
