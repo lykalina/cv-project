@@ -1,0 +1,97 @@
+{
+  "auth": {
+    "login": "Log in",
+    "register": "Sign up",
+    "title-login": "Welcome back",
+    "subtitle-login": "We're glad to see you! Sign in to continue",
+    "title-register": "Register now",
+    "subtitle-register": "Welcome! Sign up to continue",
+    "title-forgot": "Forgot password",
+    "subtitle-forgot": "We will send you an email with further instructions",
+    "email": "Email",
+    "password": "Password",
+    "button-login": "Sign in",
+    "button-register": "Create account",
+    "button-reset": "Reset password",
+    "forget-login": "Forgot password",
+    "have-account": "I have an account",
+    "cancel": "Cancel"
+  },
+  "theme": {
+    "toggle": "Toggle theme"
+  },
+  "language": {
+    "ru": "RU",
+    "en": "EN"
+  },
+  "errors": {
+    "required": "Required field",
+    "email": "Invalid email"
+  },
+  "nav": {
+    "employees": "Employees",
+    "projects": "Projects",
+    "cvs": "CVs",
+    "departments": "Departments",
+    "positions": "Positions",
+    "skills": "Skills",
+    "languages": "Languages",
+    "exit": "Exit",
+    "settings": "Settings"
+  },
+  "settings": {
+    "language": "Language",
+    "theme": "Appearance",
+    "language-ru": "Russian",
+    "language-en": "English",
+    "theme-light": "Light",
+    "theme-dark": "Dark",
+    "theme-system": "System"
+  },
+  "not-found": {
+    "message": "Page not found",
+    "go-home": "Go to home"
+  },
+  "user": {
+    "tabs": {
+      "profile": "Profile",
+      "skills": "Skills",
+      "languages": "Languages"
+    },
+    "loading": "Loading"
+  },
+  "profile": {
+    "upload-avatar": "Upload avatar image",
+    "upload-avatar-hint": "png, jpg or gif no more than 0.5MB",
+    "member-since": "A member since {{date}}",
+    "first-name": "First Name",
+    "last-name": "Last Name",
+    "department": "Department",
+    "position": "Position",
+    "update": "Update"
+  },
+  "skills": {
+    "add-title": "Add skill",
+    "update-title": "Update skill",
+    "skill": "Skill",
+    "mastery": "Skill mastery",
+    "add-skill": "Add skill",
+    "remove-skills": "Remove skills",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "empty": "No skills added"
+  },
+  "languages": {
+    "add-title": "Add language",
+    "update-title": "Update language",
+    "language": "Language",
+    "proficiency": "Proficiency",
+    "add-language": "Add language",
+    "remove-languages": "Remove languages",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "empty": "No languages added"
+  }
+}

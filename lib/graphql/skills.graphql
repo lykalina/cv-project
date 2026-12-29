@@ -1,0 +1,75 @@
+query Skills {
+  skills {
+    id
+    name
+    category {
+      id
+      name
+    }
+  }
+}
+
+query SkillCategories {
+  skillCategories {
+    id
+    name
+    parent {
+      id
+      name
+    }
+    children {
+      id
+      name
+    }
+  }
+}
+
+mutation AddProfileSkill(
+  $userId: ID!
+  $name: String!
+  $categoryId: String!
+  $mastery: Mastery!
+) {
+  addProfileSkill(
+    skill: { userId: $userId, name: $name, categoryId: $categoryId, mastery: $mastery }
+  ) {
+    id
+    skills {
+      id
+      name
+      categoryId
+      mastery
+    }
+  }
+}
+
+mutation UpdateProfileSkill(
+  $userId: ID!
+  $name: String!
+  $categoryId: String!
+  $mastery: Mastery!
+) {
+  updateProfileSkill(
+    skill: { userId: $userId, name: $name, categoryId: $categoryId, mastery: $mastery }
+  ) {
+    id
+    skills {
+      id
+      name
+      categoryId
+      mastery
+    }
+  }
+}
+
+mutation DeleteProfileSkill($userId: ID!, $name: String!) {
+  deleteProfileSkill(skill: { userId: $userId, name: $name }) {
+    id
+    skills {
+      id
+      name
+      categoryId
+      mastery
+    }
+  }
+}

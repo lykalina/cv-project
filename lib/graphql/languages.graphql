@@ -1,0 +1,41 @@
+query Languages {
+  languages {
+    id
+    name
+    native_name
+    iso2
+  }
+}
+
+mutation AddProfileLanguage($userId: ID!, $name: String!, $proficiency: Proficiency!) {
+  addProfileLanguage(language: { userId: $userId, name: $name, proficiency: $proficiency }) {
+    id
+    languages {
+      id
+      name
+      proficiency
+    }
+  }
+}
+
+mutation UpdateProfileLanguage($userId: ID!, $name: String!, $proficiency: Proficiency!) {
+  updateProfileLanguage(language: { userId: $userId, name: $name, proficiency: $proficiency }) {
+    id
+    languages {
+      id
+      name
+      proficiency
+    }
+  }
+}
+
+mutation DeleteProfileLanguage($userId: ID!, $name: String!) {
+  deleteProfileLanguage(language: { userId: $userId, name: $name }) {
+    id
+    languages {
+      id
+      name
+      proficiency
+    }
+  }
+}

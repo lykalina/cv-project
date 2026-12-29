@@ -1,0 +1,97 @@
+{
+  "auth": {
+    "login": "Войти",
+    "register": "Создать",
+    "title-login": "С возвращением",
+    "subtitle-login": "Рады вас видеть! Войдите, чтобы продолжить",
+    "title-register": "Регистрация",
+    "subtitle-register": "Добро пожаловать! Зарегистрируйтесь, чтобы продолжить",
+    "title-forgot": "Забыли пароль",
+    "subtitle-forgot": "Мы отправим вам письмо с дальнейшими инструкциями",
+    "email": "Почта",
+    "password": "Пароль",
+    "button-login": "Войти",
+    "button-register": "Создать аккаунт",
+    "button-reset": "Сбросить пароль",
+    "forget-login": "Забыли пароль",
+    "have-account": "У меня есть аккаунт",
+    "cancel": "Отмена"
+  },
+  "theme": {
+    "toggle": "Переключить тему"
+  },
+  "language": {
+    "ru": "RU",
+    "en": "EN"
+  },
+  "errors": {
+    "required": "Обязательное поле",
+    "email": "Некорректный email"
+  },
+  "nav": {
+    "employees": "Сотрудники",
+    "projects": "Проекты",
+    "cvs": "Резюме",
+    "departments": "Отделы",
+    "positions": "Должности",
+    "skills": "Навыки",
+    "languages": "Языки",
+    "exit": "Выход",
+    "settings": "Настройки"
+  },
+  "settings": {
+    "language": "Язык",
+    "theme": "Тема",
+    "language-ru": "Русский",
+    "language-en": "Английский",
+    "theme-light": "Светлая",
+    "theme-dark": "Темная",
+    "theme-system": "Системная"
+  },
+  "not-found": {
+    "message": "Страница не найдена",
+    "go-home": "На главную"
+  },
+  "user": {
+    "tabs": {
+      "profile": "Профиль",
+      "skills": "Навыки",
+      "languages": "Языки"
+    },
+    "loading": "Загрузка"
+  },
+  "profile": {
+    "upload-avatar": "Загрузить фото",
+    "upload-avatar-hint": "png, jpg или gif, не более 0.5МБ",
+    "member-since": "Участник с {{date}}",
+    "first-name": "Имя",
+    "last-name": "Фамилия",
+    "department": "Отдел",
+    "position": "Должность",
+    "update": "Обновить"
+  },
+  "skills": {
+    "add-title": "Добавить навык",
+    "update-title": "Обновить навык",
+    "skill": "Навык",
+    "mastery": "Уровень",
+    "add-skill": "Добавить навык",
+    "remove-skills": "Удалить навыки",
+    "cancel": "Отмена",
+    "confirm": "Подтвердить",
+    "delete": "Удалить",
+    "empty": "Навыки не добавлены"
+  },
+  "languages": {
+    "add-title": "Добавить язык",
+    "update-title": "Обновить язык",
+    "language": "Язык",
+    "proficiency": "Уровень владения",
+    "add-language": "Добавить язык",
+    "remove-languages": "Удалить языки",
+    "cancel": "Отмена",
+    "confirm": "Подтвердить",
+    "delete": "Удалить",
+    "empty": "Языки не добавлены"
+  }
+}
